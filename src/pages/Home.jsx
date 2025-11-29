@@ -1,24 +1,46 @@
+import { useEffect, useState } from "react"
 
 function Home() {
+    const [dokter, setDokter] = useState([])
 
-    function BuatProject(event) {
-        event.preventDefault()
-        alert("Bayar dulu")
+    const getDokter = async () => {
+
+        try {
+            const res = await fetch("http://localhost:3005/dokter/lihat-public", {
+                credentials: "include"
+            })
+
+            const data = await res.json()
+
+            setDokter(data)
+
+           
+
+        } catch (error) {
+            console.error(error)
+            setMessage("Server Error")
+        }
     }
 
-    function handel (e) {
-       
-    }
+    useEffect(() => {
+        getDokter()
+    }, [])
 
     return (
-        <div className="flex items-center justify-center mt-6">
-            <div className="blok text-center ">
-                <h3 className="text-4xl font-semibold py-3 mb-2">Hitung</h3>
-                <button onClick={BuatProject} 
-                className="bg-sky-500 hover:shadow-lg focus:ring ring-sky-400 rounded-full px-6 py-3 text-lg font-medium text-white" >
-                    Diagnosa
-                    </button>
+        <div>
+            
+            <div>
+                {dokter.map(d => (
+                    <div key={d.id}>
+                        <img src={`http://localhost:3005/${d.filePath}`} alt="" />
+                        <p>{d.nama}</p>
+                        <p>{d.jam}</p>
+
+
+                    </div>
+                ))}
             </div>
+
         </div>
 
     )
