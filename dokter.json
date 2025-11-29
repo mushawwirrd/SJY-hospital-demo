@@ -1,0 +1,32 @@
+{
+    "header": {
+        "banner": "rs.jpg",
+        "rs": "RS. Sanjaya",
+        "tagline": "Kecepatan adalah keutamaan kami"
+    },
+    "schedule": {
+        "list": [
+            {
+                "foto": "Dokter10.jpg",
+                "nama": "Joko",
+                "specialis": "Tulang",
+                "jam": "07:00:00",
+                "tanggal": "2025-12-20"
+            },
+            {
+                "foto": "Dokter20.jpg",
+                "nama": "Joko",
+                "specialis": "Mata",
+                "jam": "07:00:00",
+                "tanggal": "2025-12-10"
+            },
+            {
+                "foto": "Dokter30.jpg",
+                "nama": "Hang",
+                "specialis": "Gizi",
+                "jam": "13:00:00",
+                "tanggal": "2025-12-05"
+            }
+        ]
+    }
+}
